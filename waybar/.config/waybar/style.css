@@ -1,0 +1,171 @@
+@define-color red #FF6188;
+@define-color green #A9DC76;
+@define-color yellow #FFD866;
+@define-color orange #FC9867;
+@define-color purple #AB9DF2;
+@define-color cyan #78DCE8;
+@define-color background-color #000000;
+@define-color border-color #303030;
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Rubik";
+    /*font-family: "Roboto Mono Medium", "Font Awesome 6 Free Solid";*/
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
+    padding-left: 7px;
+    padding-right: 7px;
+}
+
+window#waybar {
+    background: alpha(@background-color, 0.5);
+    border-radius: 20px;
+    margin: 0;
+}
+
+window#waybar.solo {
+    background: alpha(@background-color, 0.5);
+    border-radius: 20px;
+}
+
+tooltip {
+    background: @background-color;
+    border: 1px solid @border-color;
+    border-radius: 6px;
+}
+
+tooltip label {
+    color: white;
+}
+
+#workspaces button {
+    /* padding-left: 20px; */
+    /* padding-right: 20px; */
+    color: shade(alpha(@cyan, 1.0), 1.0);
+}
+
+#workspaces button.active {
+    background: shade(alpha(@cyan, 0.2), 1.0);
+    color: shade(alpha(@cyan, 1.0), 1.0);
+}
+
+#workspaces button:hover {
+    color: @background-color;
+    background: shade(alpha(@cyan, 1.0), 1.0);
+}
+
+#window {
+    padding-left: 25px;
+    color: @green;
+}
+
+#clock {
+    background: #3E0178;
+    border-radius: 16px;
+    margin: 6px 2px;
+    color: #B464F5;
+    font-family: "Iosevka";
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#tray,
+#pulseaudio,
+#temperature,
+#cpu,
+#memory,
+#battery,
+#disk,
+#privacy,
+#idle_inhibitor,
+#power-profiles-daemon,
+#network,
+#bluetooth,
+#idle_inhibitor,
+#power-profiles-daemon {
+    /* font-family: "GoMono Nerd Font", "Comfortaa"; */
+    font-family: "Comfortaa";
+    font-weight: Bold;
+    font-size: 12px;
+    color: @purple;
+}
+
+#idle_inhibitor.activated {
+    color: @green;
+}
+
+#privacy {
+    color: @background-color;
+    background: shade(alpha(@yellow, 1.0), 1.0);
+}
+
+#network,
+#bluetooth {
+    color: @yellow;
+}
+
+#bluetooth {
+    font-size: 14px;
+}
+
+#pulseaudio {
+    color: @orange;
+}
+
+#pulseaudio.mic {
+    color: @background-color;
+    background: shade(alpha(@orange, 1.0), 1.0);
+}
+
+#pulseaudio.mic.source-muted {
+    color: @orange;
+    background: @background-color;
+}
+
+#battery,
+#temperature,
+#cpu,
+#memory,
+#disk {
+    color: @red;
+}
+
+#battery.warning {
+    color: @background-color;
+    background: shade(alpha(@orange, 0.7), 1.0);
+    border-radius: 16px;
+    margin: 6px 2px;
+}
+
+#temperature.critical,
+#battery.critical,
+#cpu.critical,
+#memory.critical,
+#disk.critical {
+    color: @background-color;
+    background: shade(alpha(@red, 1.0), 1.0);
+}
+
+#custom-power {
+    font-family: "GoMono Nerd Font";
+    padding: 0 12px;
+}
+
+#custom-media {
+    color: @red;
+    font-family: "Iosevka";
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#custom-media.spotify {
+    color: @green;
+}
+
+#custom-media.chromium,
+#custom-media.chromium.instance10991,
+#custom-media.youtube {
+    color: @red;
+}
