@@ -125,7 +125,7 @@
         },
         {
           "label": "󰸉",
-          "command": "~/.local/bin/wallpaper-select.sh"
+          "command": "setsid -f ~/.local/bin/wallpaper-select.sh > /dev/null 2>&1"
         }
       ]
     }
