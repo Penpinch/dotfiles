@@ -105,27 +105,27 @@
       "buttons-per-row": 7,
       "actions": [
         {
-          "label": "",
-          "type": "toggle",
-          "active": true,
-          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
-          "update-command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && echo true || echo false'"
-        },
-        {
-          "label": "󰕾",
-          "command": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+          "label": "󰖩",
+          "command": "kcmshell6 kcm_networkmanagement"
         },
         {
           "label": "󰂯",
           "command": "blueman-manager"
         },
         {
-          "label": "󰜉",
-          "command": "systemctl reboot"
+          "label": "󰤭",
+          "type": "toggle",
+          "active": true,
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
+          "update-command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && echo true || echo false'"
         },
         {
-          "label": "󰐥",
-          "command": "systemctl power off"
+          "label": "󰝟",
+          "command": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+        },
+        {
+          "label": "󰸉",
+          "command": "~/.local/bin/wallpaper-select.sh"
         }
       ]
     }
