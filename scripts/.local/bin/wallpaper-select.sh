@@ -1,7 +1,9 @@
 #!/bin/sh
 WALLPAPER_DIR="$HOME/Descargas/Wallpapers/"
-selected=$(find "$WALLPAPER_DIR" -type f | fuzzel --dmenu 2>/dev/null)
+selected=$(find "$WALLPAPER_DIR" -type f -printf '%f\n' | fuzzel --dmenu 2>/dev/null)
 [ -z "$selected" ] && exit
+
+selected="$WALLPAPER_DIR$selected"
 
 pkill mpvpaper 2>/dev/null
 

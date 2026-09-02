@@ -282,7 +282,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "awww-daemon"; // ADDED BY ME.
-spawn-sh-at-startup "sleep 2 && awww img ~/Descargas/Wallpapers/atardecer_morado.jpg"; //ADDED BY ME.
+spawn-sh-at-startup "sleep 2 && awww img ~/Descargas/Wallpapers/Atardecer Morado.jpg"; //ADDED BY ME.
 
 spawn-at-startup "nm-applet";
 spawn-at-startup "waybar";
