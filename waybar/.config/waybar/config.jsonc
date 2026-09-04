@@ -221,17 +221,15 @@
         "on-click": "pavucontrol"
     },
     "custom/media": {
-        "format": "{icon} {text}",
+        "format": "{text}",
+        "format-alt": "{text}",
+        "max-length": 30,
+        "exec": "$HOME/.local/bin/media.sh",
+        "interval": 1,
+        "rotate": 0,
         "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            //"default": "🎜"
-            "default": ""
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next"
     },
     "custom/power": {
         "format" : "⏻",
@@ -246,3 +244,4 @@
 		}
     }
 }
+
