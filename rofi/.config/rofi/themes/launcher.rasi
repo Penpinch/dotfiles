@@ -1,0 +1,193 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus";
+    drun-display-format: "{name}";
+    window-format: "{w} · {c} · {t}";
+    disable-history: false;
+    click-to-exit: true;
+}
+
+* {
+    font: "JetBrainsMono Nerd Font 11";
+
+    bg: #1a1a2e;
+    bg-alt: #16213e;
+    fg: #e0e0e0;
+    fg-alt: #a0a0a0;
+
+    accent: #a29bfe;
+    accent-alt: #6c5ce7;
+    accent-transparent: rgba(162, 155, 254, 0.25);
+
+    border-color: #2d2d44;
+    selected-bg: #a29bfe;
+    selected-fg: #1a1a2e;
+
+    background-color: transparent;
+}
+
+window {
+    /* Wayland transparency */
+    transparency: "real";
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 600px;
+
+    x-offset: 0px;
+    y-offset: 0px;
+
+    enabled: true;
+    border-radius: 16px;
+    cursor: "default";
+    background-color: @bg;
+    border: 2px;
+    border-color: @border-color;
+}
+
+mainbox {
+    enabled: true;
+    spacing: 0px;
+    background-color: transparent;
+    orientation: vertical;
+    children: [ "inputbar", "listbox" ];
+}
+
+listbox {
+    spacing: 0px;
+    padding: 12px;
+    background-color: @bg;
+    orientation: vertical;
+    children: [ "message", "listview" ];
+    border-radius: 0 0 16px 16px;
+}
+
+inputbar {
+    enabled: true;
+    spacing: 12px;
+    padding: 80px 24px 24px 24px;
+    background-color: transparent;
+    background-image: url("~/.config/rofi/images/Lycoris-radiata.jpg", width);
+    text-color: @fg;
+    orientation: horizontal;
+    children: [ "prompt", "entry" ];
+    border-radius: 16px 16px 0 0;
+}
+
+prompt {
+    enabled: true;
+    expand: false;
+    padding: 10px 14px;
+    border-radius: 50px;
+    background-color: @accent-transparent;
+    text-color: @accent;
+    cursor: inherit;
+    str: "󰍉";
+}
+
+entry {
+    enabled: true;
+    expand: true;
+    padding: 10px 16px;
+    border-radius: 50px;
+    background-color: @accent-transparent;
+    text-color: @fg;
+    cursor: text;
+    placeholder: "Search";
+    placeholder-color: @fg-alt;
+}
+
+listview {
+    enabled: true;
+    columns: 1;
+    lines: 8;
+    cycle: true;
+    dynamic: true;
+    scrollbar: false;
+    layout: vertical;
+    reverse: false;
+    fixed-height: true;
+    fixed-columns: true;
+
+    spacing: 6px;
+    background-color: transparent;
+    text-color:  @fg;
+    cursor: "default";
+}
+
+element {
+    enabled: true;
+    spacing: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: transparent;
+    text-color: @fg;
+    cursor: pointer;
+}
+
+element normal.normal {
+    background-color: inherit;
+    text-color: inherit;
+}
+
+element normal.urgent {
+    background-color: #ff6b6b20;
+    text-color: #ff6b6b;
+}
+
+element normal.active {
+    background-color: @accent-transparent;
+    text-color: @accent;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @selected-fg;
+}
+
+element selected.urgent {
+    background-color: #ff6b6b;
+    text-color: @bg;
+}
+
+element selected.active {
+    background-color: @accent-alt;
+    text-color: @selected-fg;
+}
+
+element-icon {
+    background-color: transparent;
+    text-color: inherit;
+    size: 28px;
+    cursor: inherit;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+    ellipsize: true; 
+}
+
+message {
+    background-color: transparent;
+}
+
+textbox {
+    padding: 12px;
+    border-radius: 12px;
+    background-color: @bg-alt;
+    text-color: @fg;
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+}
+
+error-message {
+    padding: 12px;
+    border-radius: 12px;
+    background-color: #ff6b6b20;
+    text-color: #ff6b6b;
+}
