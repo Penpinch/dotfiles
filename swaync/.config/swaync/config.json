@@ -113,6 +113,10 @@
           "command": "blueman-manager"
         },
         {
+          "label": "rofi 󰖩",
+          "command": "~/.local/bin/rofi-wifi-menu.sh"
+        },
+        {
           "label": "󰤭",
           "type": "toggle",
           "active": true,

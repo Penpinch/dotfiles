@@ -686,7 +686,7 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Mod+Z { spawn "sh" "-c" "$HOME/.config/niri/keys.sh"; }
+    Mod+Z { spawn "sh" "-c" "$HOME/.local/bin/keys.sh"; }
 //    Mod+N { spawn "swaync-client" "-t" "-sw"; }
     Mod+N hotkey-overlay-title="Toggle Notification: swaync" { spawn "swaync-client" "-t"; }
     Mod+B { spawn "sh" "-c" "cliphist list | rofi -dmenu | cliphist decode | wl-copy"; } 
