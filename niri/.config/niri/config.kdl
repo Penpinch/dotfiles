@@ -282,7 +282,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "awww-daemon"; // ADDED BY ME.
-spawn-sh-at-startup "sleep 2 && awww img ~/Descargas/Wallpapers/Atardecer Morado.jpg"; //ADDED BY ME.
+spawn-sh-at-startup "sleep 2 && awww img ~/Wallpapers/Static/Atardecer Morado.jpg"; //ADDED BY ME.
 
 spawn-at-startup "nm-applet";
 spawn-at-startup "waybar";
@@ -337,7 +337,7 @@ animations {
         spring damping-ratio=0.7 stiffness=800 epsilon=0.0001
     }
 
-   window-resize {
+    window-resize {
         spring damping-ratio=0.6 stiffness=800 epsilon=0.0001
     }
 
@@ -375,6 +375,8 @@ animations {
 
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
+include optional=true "window-rules.kdl"
+
 window-rule {
     // This regular expression is intentionally made as specific as possible,
     // since this is the default config, and we want no false positives.
