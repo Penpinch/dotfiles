@@ -19,14 +19,12 @@
         "clock"
     ],
     "modules-right": [
-        "idle_inhibitor",
         "pulseaudio",
         "tray",
         "network",
         "power-profiles-daemon",
         "cpu",
         "memory",
-        "temperature",
         "backlight",
         "battery",
         "custom/power"
