@@ -130,6 +130,11 @@
         {
           "label": "󰸉",
           "command": "setsid -f ~/.local/bin/wallpaper-select.sh > /dev/null 2>&1"
+        },
+        {
+          "label": "󰕧",
+          "type": "toggle",
+          "command": "~/.local/bin/screenrecord-toggle.sh"
         }
       ]
     }
