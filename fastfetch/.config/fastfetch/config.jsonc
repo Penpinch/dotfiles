@@ -30,6 +30,11 @@
             "keyColor": "red"
         },
         {
+            "type": "host",
+            "key": "  コhost",
+            "keyColor": "red"
+        },
+        {
             "type": "packages",
             "key": "   Packages",
             "keyColor": "green"
