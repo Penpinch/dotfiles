@@ -180,7 +180,6 @@ layout {
 
         // Color of the ring on the active monitor.
         active-color "#9B54B3"
-//        active-color "#7fc8ff"
 
         // Color of the ring on inactive monitors.
         //
@@ -275,14 +274,20 @@ layout {
     }
 }
 
+blur {
+    passes 1
+    offset 3.0
+    noise 0.02
+}
+
 // Add lines like this to spawn processes at startup.
 // Note that running niri as a session supports xdg-desktop-autostart,
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "awww-daemon"; // ADDED BY ME.
-spawn-sh-at-startup "sleep 2 && awww img ~/Wallpapers/Static/Atardecer Morado.jpg"; //ADDED BY ME.
+spawn-at-startup "awww-daemon";
+spawn-sh-at-startup "sleep 2 && awww img ~/Wallpapers/Static/Atardecer Morado.jpg";
 
 spawn-at-startup "nm-applet";
 spawn-at-startup "waybar";
@@ -689,7 +694,6 @@ binds {
     // Mod+Shift+Space { switch-layout "prev"; }
 
     Mod+Z { spawn "sh" "-c" "$HOME/.local/bin/keys.sh"; }
-//    Mod+N { spawn "swaync-client" "-t" "-sw"; }
     Mod+N hotkey-overlay-title="Toggle Notification: swaync" { spawn "swaync-client" "-t"; }
     Mod+B { spawn "sh" "-c" "cliphist list | rofi -dmenu | cliphist decode | wl-copy"; } 
 
