@@ -1,4 +1,4 @@
-format = "[╭╴](fg:arrow)$username$os$git_branch(at $directory)$fill $cmd_duration $time($python$conda$nodejs$c$rust$java)\n[╰─](fg:arrow)$character"
+format = "[╭╴](fg:arrow)${custom.username}$os$git_branch(at $directory)$fill $cmd_duration $time($python$conda$nodejs$c$rust$java)\n[╰─](fg:arrow)$character"
 
 add_newline = true
 palette = "normal"
@@ -24,12 +24,20 @@ duration = "{{color_red}}"
 text_color = "{{color_text}}"
 text_light = "{{color_bg}}"
 
+# [username]
+# style_user = 'bold os'
+# style_root = 'bold os_admin'
+# format = '[  $user](fg:$style) '
+# disabled = false
+# show_always = true
+
 [username]
-style_user = 'bold os'
-style_root = 'bold os_admin'
-format = '[  $user](fg:$style) '
-disabled = false
-show_always = true
+disabled = true
+
+[custom.username]
+command = 'if [ "(id -u)" -eq 0 ]; then echo "root"; else echo "Penpinch"; fi'
+when = 'true'
+format = '[  $output](fg: bold os) '
 
 [os]
 format = "on [($name)]($style) "
