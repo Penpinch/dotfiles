@@ -329,7 +329,14 @@ notificationwindow, blankwindow {
 .control-center {
   background: var(--cc-bg);
   color: var(--text-color);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--noti-border-color);
+  border-right: none;
+
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  padding: 8px 8px 8px 2px;
 }
 
 .control-center .control-center-list-placeholder {
@@ -368,8 +375,8 @@ notificationwindow, blankwindow {
 
 /*** Widgets ***/
 .widget {
-  margin: 10px;
-  padding: 10px;
+  margin: 4px 8px;
+  padding: 8px;
   border-radius: var(--border-radius);
   background: linear-gradient(to right, rgba(20, 20, 30, 0.85), rgba(30, 30, 46, 0.9));
   border: 1px solid var(--noti-border-color);
@@ -379,7 +386,12 @@ notificationwindow, blankwindow {
 
 /* Title widget */
 .widget-title {
-  background: rgba(24, 24, 32, 0.9);
+  margin-bottom: 0;
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(to right, rgba(20, 20, 30, 0.85), rgba(30, 30, 46, 0.9));
 }
 
 .widget-title > label {
@@ -402,6 +414,13 @@ notificationwindow, blankwindow {
 .widget-title > button:hover {
   background: rgba(122, 162, 247, 0.15);
   transform: scale(1.05);
+}
+
+.widget-notifications {
+  margin-top: 0;
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 /* DND widget */
@@ -592,4 +611,20 @@ notificationwindow, blankwindow {
 
 .widget-inhibitors > button:hover {
   background: var(--noti-bg-hover);
+}
+
+/* Volumen + brillo en un solo recuadro */
+.widget-volume {
+  margin-bottom: 0;
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+
+.widget-backlight {
+  margin-top: 0;
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
