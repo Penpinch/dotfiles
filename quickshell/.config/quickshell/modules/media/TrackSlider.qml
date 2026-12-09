@@ -1,16 +1,16 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 Slider {
     id: progressBar
 
+    Layout.fillWidth: true
+    Layout.preferredHeight: 5
+
     from: 0
     to: 100
     value: 50
-
-    anchors.left: parent.left
-    anchors.right: parent.right
-    height: 5
 
     background: Rectangle {
         x: progressBar.leftPadding

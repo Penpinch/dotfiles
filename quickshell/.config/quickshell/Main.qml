@@ -4,15 +4,15 @@ import "modules/media"
 
 FloatingWindow {
     visible: true
-    implicitWidth: 400
-    implicitHeight: 250
+    implicitWidth: 320
+    implicitHeight: 400
 
-    minimumSize: Qt.size(350, 400)
-    maximumSize: Qt.size(350, 400)
+    minimumSize: Qt.size(320, 400)
+    maximumSize: Qt.size(320, 400)
 
     title: "Quickshell Tests"
 
-    color: "#1e1e2e"
+    color: "#141414"
 
     MusicPlayer {
         anchors.fill: parent
