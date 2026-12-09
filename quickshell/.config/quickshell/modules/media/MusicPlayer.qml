@@ -1,5 +1,4 @@
 import QtQuick
-// import QtQuick.Controls
 import QtQuick.Layouts
 
 Rectangle {
@@ -16,51 +15,12 @@ Rectangle {
 
         spacing: 0
 
-        Rectangle {
-            id: image
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 250
-            Layout.preferredHeight: 250
-            radius: 30
-
-            color: "#245CB3"
-
-            ColumnLayout {
-                anchors.fill: parent
-                spacing: 0
-
-                Item { Layout.fillHeight: true }
-
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-
-                    text: "Here will be the song image"
-                    color: "#CDD6F4"
-                    font.pixelSize: 15
-                }
-
-                Item { Layout.fillHeight: true }
-
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-
-                    text: "Song title"
-                    color: "#CDD6F4"
-                    font.pixelSize: 15
-                }
-
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.topMargin: 2
-                    Layout.bottomMargin: 15
-
-                    text: "Author"
-                    color: "#CDD6F4"
-                    font.pixelSize: 10
-                }
-            }
+        TrackInfo {
+            title: "Die For You"
+            artist: "From Ashes to New"
+            artUrl: ""
         }
-    
+
         TrackSlider {
             Layout.topMargin: 20
 
