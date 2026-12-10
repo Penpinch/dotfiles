@@ -5,14 +5,14 @@ import QtQuick.Layouts
 Slider {
     id: progressBar
 
-    property real unitDivisor: 1
+    property real unit_divisor: 1
 
-    function formatDuration(rawValue){
-        let totalSeconds = rawValue / unitDivisor
+    function formatDuration(raw_value){
+        let total_seconds = raw_value / unit_divisor
 
-        if(!Number.isFinite(totalSeconds) || totalSeconds < 0){ totalSeconds = 0 }
+        if(!Number.isFinite(total_seconds) || total_seconds < 0){ total_seconds = 0 }
 
-        const total = Math.floor(totalSeconds)
+        const total = Math.floor(total_seconds)
         const h = Math.floor(total / 3600)
         const m = Math.floor((total % 3600) / 60)
         const s = total % 60
@@ -45,7 +45,7 @@ Slider {
             height: parent.height
             radius: parent.radius
 
-            color: "#4D4FE3"
+            color: "#7700C2"
         }
     }
 
@@ -57,8 +57,8 @@ Slider {
         height: width
         radius: width / 2
 
-        color: "#2443BD"
-        border.color: "#142B8F"
+        color: "#7700C2"
+        border.color: "#53008C"
         border.width: 2
     }
 

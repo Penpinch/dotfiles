@@ -28,7 +28,7 @@ RowLayout {
             width: last_song_button.width
             height: last_song_button.width
             radius: last_song_button.width / 2
-            color: (last_song_button.down) ? "#51504E" : ((last_song_button.hovered) ? "#363535" : "#1D1B1C")
+            color: (last_song_button.down) ? "#51504E" : ((last_song_button.hovered) ? "#363535" : "#292628")
 
             Behavior on color { ColorAnimation { duration: 120 } }
         }
@@ -58,7 +58,7 @@ RowLayout {
             width: pause_resume_button.width
             height: pause_resume_button.width
             radius: pause_resume_button.width / 2
-            color: (pause_resume_button.down) ? "#51504E" : ((pause_resume_button.hovered) ? "#363535" : "#1D1B1C")
+            color: (pause_resume_button.down) ? "#51504E" : ((pause_resume_button.hovered) ? "#363535" : "#292628")
 
             Behavior on color { ColorAnimation { duration: 120 } }
         }
@@ -88,7 +88,7 @@ RowLayout {
             width: next_song_button.width
             height: next_song_button.width
             radius: next_song_button.width / 2
-            color: (next_song_button.down) ? "#51504E" : ((next_song_button.hovered) ? "#363535" : "#1D1B1C")
+            color: (next_song_button.down) ? "#51504E" : ((next_song_button.hovered) ? "#363535" : "#292628")
 
             Behavior on color { ColorAnimation { duration: 120 } }
         }
