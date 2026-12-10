@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Effects
 
 Slider {
     id: progressBar
@@ -30,6 +31,8 @@ Slider {
     value: 0
     enabled: to > 0
 
+    property color accent: "#575757"
+
     background: Rectangle {
         x: progressBar.leftPadding
         y: progressBar.topPadding + (progressBar.availableHeight / 2) - (height / 2)
@@ -45,21 +48,39 @@ Slider {
             height: parent.height
             radius: parent.radius
 
-            color: "#7700C2"
+            color: progressBar.accent
         }
     }
 
-    handle: Rectangle {
+    handle: Item {
         x: progressBar.leftPadding + progressBar.visualPosition * (progressBar.availableWidth - width)
         y: progressBar.topPadding + (progressBar.availableHeight / 2) - (height / 2)
 
         width: 20
         height: width
-        radius: width / 2
 
-        color: "#7700C2"
-        border.color: "#53008C"
-        border.width: 2
+        Rectangle {
+            id: pos_circle
+        
+            anchors.fill: parent
+            radius: width / 2     
+
+            color: progressBar.accent
+            border.color: Qt.darker(progressBar.accent, 1.4)
+            border.width: 2
+            visible: false
+        }
+
+        MultiEffect {
+            source: pos_circle
+            anchors.fill: pos_circle
+            shadowEnabled: true
+            shadowColor: Qt.lighter(progressBar.accent, 1.5)
+            shadowBlur: 0.6
+            shadowScale: 1.2
+            shadowHorizontalOffset: 0
+            shadowVerticalOffset: 0
+        }
     }
 
     RowLayout {

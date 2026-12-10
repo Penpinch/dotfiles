@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import Quickshell.Services.Mpris
+import qs.services.media
 
 Rectangle {
     anchors.fill: parent
@@ -9,20 +9,12 @@ Rectangle {
 
     color: "#00000000"
 
-    QtObject {
-        id: media
-
-        readonly property var players: Mpris.players.values
-        readonly property MprisPlayer player: players.find(p => p.isPlaying) ??players[0] ?? null
-        readonly property bool isPlaying: player?.isPlaying ?? false
-    }
-
     Timer {
         interval: 500
         repeat: true
-        running: media.isPlaying && !progressSlider.pressed
+        running: MediaService.isPlaying && !progressSlider.pressed
 
-        onTriggered: media.player.positionChanged()
+        onTriggered: MediaService.player.positionChanged()
     }
 
     ColumnLayout {
@@ -34,9 +26,9 @@ Rectangle {
         spacing: 0
         
         TrackInfo {
-            title: media.player?.trackTitle || "Unknown title"
-            artist: media.player?.trackArtist || "Unknown artist"
-            artUrl: media.player?.trackArtUrl || ""
+            title: MediaService.player?.trackTitle || "Unknown title"
+            artist: MediaService.player?.trackArtist || "Unknown artist"
+            artUrl: MediaService.player?.trackArtUrl || ""
         }
 
         TrackSlider {
@@ -44,22 +36,24 @@ Rectangle {
 
             Layout.topMargin: 20
 
+            accent: MediaService.accent
+
             from: 0
             to: {
-                const len = media.player?.length
+                const len = MediaService.player?.length
                 return (typeof len === "number" && Number.isFinite(len) && len > 0) ? len : 0
             }
-            value: media.player?.position ?? 0
+            value: MediaService.player?.position ?? 0
             
             onPressedChanged: {
-                const m_p = media.player
+                const m_p = MediaService.player
 
                 if(!pressed && m_p && m_p.canSeek && m_p.positionSupported){ m_p.position = value }
             }
         }
     
         PlaybackControls {
-            Layout.topMargin: 20
+            Layout.topMargin: 12
         }
     }
 }
