@@ -72,14 +72,14 @@ Rectangle {
 
         Item { Layout.fillHeight: true }
 
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.maximumWidth: image.width - 30
-            elide: Text.ElideRight
+        MarqueeText {
+            Layout.fillWidth: true
+            Layout.leftMargin: 15
+            Layout.rightMargin: 15
 
             text: image.title
             color: "#CDD6F4"
-            font.pixelSize: 15
+            font.pixelSize:15
         }
 
         Text {
