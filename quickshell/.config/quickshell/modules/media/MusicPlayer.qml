@@ -1,13 +1,20 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
 import qs.services
 
 Rectangle {
-    anchors.fill: parent
-    anchors.margins: 15
+    id: root
 
     color: "#00000000"
+
+    Binding {
+        target: root.SwipeView.view
+        property: "interactive"
+        value: !progressSlider.pressed
+        when: root.SwipeView.view !== null
+    }
 
     Timer {
         interval: 500
@@ -20,8 +27,7 @@ Rectangle {
     ColumnLayout {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        anchors.leftMargin: 15
-        anchors.rightMargin: 15
+        width: 250
 
         spacing: 0
         
