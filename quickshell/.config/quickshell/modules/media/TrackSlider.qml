@@ -33,24 +33,42 @@ Slider {
 
     property color accent: "#575757"
 
-    background: Rectangle {
+    background: RowLayout {
+        id: track
+
         x: progressBar.leftPadding
         y: progressBar.topPadding + (progressBar.availableHeight / 2) - (height / 2)
 
         width: progressBar.availableWidth
         height: 5
-        radius: 5
+        spacing: 0
 
-        color: "#575757"
+        readonly property real gap: 6
+        readonly property real handle_x: progressBar.visualPosition * (width - progressBar.handle.width)
+        readonly property real left_width: handle_x + progressBar.handle.width / 2
+        readonly property real right_start: Math.min(width, handle_x + progressBar.handle.width + gap)
 
         Rectangle {
-            width: progressBar.visualPosition * parent.width
-            height: parent.height
-            radius: parent.radius
+            Layout.preferredWidth: track.left_width
+            Layout.fillHeight: true
+            radius: 5
 
             color: progressBar.accent
         }
-    }
+
+        Item {
+            Layout.preferredWidth: track.right_start - track.left_width
+            Layout.fillHeight: true
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            radius: 5
+
+            color: "#575757"
+        }
+    }    
 
     handle: Item {
         x: progressBar.leftPadding + progressBar.visualPosition * (progressBar.availableWidth - width)

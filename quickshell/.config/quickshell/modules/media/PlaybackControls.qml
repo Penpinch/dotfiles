@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import qs.services.media
+import qs.services
 
 RowLayout {
     Layout.alignment: Qt.AlignHCenter
