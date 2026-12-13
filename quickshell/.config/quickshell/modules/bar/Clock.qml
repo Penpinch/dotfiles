@@ -1,40 +1,56 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 
 import qs.services
 
-Button {
-    id: clock
+Rectangle {
+    id: root
 
-    Layout.alignment: Qt.AlignCenter
-    Layout.preferredWidth: 75
-    Layout.preferredHeight: 20
+    implicitWidth: row.implicitWidth + 28
+    implicitHeight: row.implicitHeight + 3
+    radius: 16
 
-    property bool isTime: true
+    color: "#3E0178"
 
-    contentItem: Text {
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
+    RowLayout {
+        id: row
 
-        text: (clock.isTime) ? ` ${Time.hours}:${Time.minutes} ${Time.period} ` : ` ${Time.day}/${Time.month}/${Time.year} `
-        font.pixelSize: 11
-        font.bold: true
+        anchors.centerIn: parent
+        spacing: 10
 
-        color: "#B464F5"
+        Text { // Time
+            text: ` ${Time.hours}:${Time.minutes} ${Time.period} `
+            color: "#B464F5"
+
+            font.family: "Iosevka"
+            font.pixelSize: 12
+            font.bold: true
+        }
+
+        Rectangle { // Separator
+            Layout.preferredWidth: 1
+            Layout.preferredHeight: 12
+
+            color: "#B464F5"
+            opacity: 0.4
+        }
+
+        Text { // Date
+            text: ` ${Time.day}/${Time.month}/${Time.year} `
+            color: "#B464F5"
+
+            font.family: "Iosevka"
+            font.pixelSize: 12
+            font.bold: true
+        }
     }
 
-    background: Rectangle {
-        width: clock.width
-        height: clock.height
-        radius: 20
+    MouseArea {
+        anchors.fill: parent
 
-        color: (clock.down) ? Qt.darker("#3E0178", 1.2) : "#3E0178"
-
-        Behavior on color { ColorAnimation { duration: 120 } }
+        cursorShape: Qt.PointingHandCursor
+        onClicked: sliderPanel.toggle()
     }
 
-    onClicked: {
-        isTime = !isTime
-    }
+    SlidePanel { id: sliderPanel }
 }
