@@ -53,6 +53,7 @@ Rectangle {
             visible: true
             text: (parent.connected > 0) ? `󰂱 ${parent.connected}` : "󰂯"
             textColor: "#AB9DF2"
+            fontSize: 14
 
             MouseArea {
                 anchors.fill: parent
@@ -65,6 +66,7 @@ Rectangle {
         BarText { // Wifi
             text: "󰖩"
             textColor: "#AB9DF2"
+            fontSize: 14
 
             MouseArea {
                 anchors.fill: parent
@@ -163,6 +165,7 @@ Rectangle {
 
         BarText { // Power menu
             text: "⏻"
+            fontSize: 20
 
             MouseArea {
                 anchors.fill: parent

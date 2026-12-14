@@ -13,6 +13,7 @@ Rectangle {
 
     property alias text: label.text
     property color textColor: "#FFFFFF"
+    property int fontSize: 12
 
     Text {
         id: label
@@ -24,7 +25,7 @@ Rectangle {
         color: root.textColor
 
         font.family: "Comfortaa"
-        font.pixelSize: 12
+        font.pixelSize: root.fontSize
         font.bold: true
     }
 }
