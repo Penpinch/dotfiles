@@ -47,19 +47,73 @@ Rectangle {
         Item { Layout.fillWidth: true }
 
         BarText { // Bluetooth adapter
-            readonly property var adapter: Bluetooth.defaultAdapter
-            readonly property int connected : (adapter) ? Bluetooth.devices.values.filter(d => d.connected).length : 0
+            id: bluetooth
 
-            visible: true
-            text: (parent.connected > 0) ? `󰂱 ${parent.connected}` : "󰂯"
+            readonly property var adapter: Bluetooth.defaultAdapter
+            readonly property var connected_devices : (adapter) ? Bluetooth.devices.values.filter(d => d.connected) : []
+            readonly property int connected: connected_devices.length
+
+            text: (connected > 0) ? `󰂱 ${connected}` : "󰂯"
             textColor: "#AB9DF2"
             fontSize: 14
 
             MouseArea {
+                id: mouse
+
                 anchors.fill: parent
 
+                hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: Quickshell.execDetached(["blueman-manager"])
+            }
+
+            PopupWindow {
+                id: info
+
+                visible: mouse.containsMouse && bluetooth.connected > 0
+
+                anchor.window: bluetooth.QsWindow.window
+                anchor.edges: Edges.Bottom
+                anchor.gravity: Edges.Bottom
+                anchor.rect: {
+                    info.visible
+
+                    return bluetooth.mapToItem(null, 0, 0, bluetooth.width, bluetooth.height + 6)
+                }
+
+                implicitWidth: list.implicitWidth + 24
+                implicitHeight: list.implicitHeight + 16
+                color: "transparent"
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 10
+
+                    color: "#E6000000"
+                    border.color: "#303030"
+                    border.width: 1
+
+                    Column {
+                        id: list
+
+                        anchors.centerIn: parent
+                        spacing: 4
+
+                        Repeater {
+                            model: bluetooth.connected_devices
+
+                            delegate: Text {
+                                required property var modelData
+
+                                color: "#CDD6F4"
+                                font.family: "Comfortaa"
+                                font.pixelSize: 12
+                                font.bold: true
+                                text: (modelData.batteryAvailable) ? `${modelData.name}  ${Math.round(modelData.battery * 100)}%` : modelData.name
+                            }
+                        }
+                    }
+                }
             }
         }
 
