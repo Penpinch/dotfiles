@@ -21,6 +21,8 @@ Rectangle {
 
     PowerMenu { id: powerMenu }
 
+    WallpaperPicker { id:wallpapers }
+
     RowLayout {
         anchors.fill: parent
         anchors.leftMargin: 10
@@ -45,6 +47,17 @@ Rectangle {
         }
 
         Item { Layout.fillWidth: true }
+
+        BarText { // Wallpapers
+            text: "🖼️"
+
+            MouseArea {
+                anchors.fill: parent
+        
+                cursorShape: Qt.PointingHandCursor
+                onClicked: wallpapers.toggle()
+            }
+        }
 
         BarText { // Bluetooth adapter
             id: bluetooth
@@ -165,22 +178,6 @@ Rectangle {
             }
         }
 
-        BarText { // CPU
-            readonly property int usage: SystemStats.cpu
-            
-            text: `${usage}% ${(usage >= 75) ? "󰀨" : ""}`
-            textColor: (usage >= 90) ? "#000000" : "#FF6188"
-            color: (usage >= 90) ? "#FF6188" : "transparent"
-        }
-
-        BarText { // RAM
-            readonly property int usage: SystemStats.ram
-
-            text: `${usage}% ${(usage >= 75) ? "󰀧" : "󰘚"}`
-            textColor: (usage >= 90) ? "#000000" : "#FF6188"
-            color: (usage >= 90) ? "#FF6188" : "transparent"
-        }
-
         BarText { // Brightness
             readonly property var moons: ["🌑", "🌘", "🌗", "🌖", "🌕"]
 
@@ -194,27 +191,88 @@ Rectangle {
         }
 
         BarText { // Battery
+            id: battery
+
             readonly property var dev: UPower.displayDevice
             readonly property int pct: Math.round(dev.percentage * 100)
             readonly property bool charging: dev.state === UPowerDeviceState.Charging
             readonly property var icons: ["󰂎", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-            readonly property string remiaining_time: {
+            readonly property string remaining_time: {
                 const seconds = (charging) ? dev.timeToFull : dev.timeToEmpty
                 const hours = Math.floor(seconds / 3600)
                 const minutes = Math.floor((seconds % 3600) / 60)
 
                 return (hours > 0) ? `${hours}h ${minutes}m` : `${minutes}m`
             }
+            readonly property bool alert: SystemStats.cpu >= 90 || SystemStats.ram >= 90
             property bool is_remaining: false
 
             visible: dev.isPresent
 
-            text: `${(is_remaining) ? remiaining_time : `${pct}%`} ${(charging) ? "󰉁" : icons[Math.min(9, Math.floor(pct / 10))]}`
+            text: `${(alert) ? "󰀨 " : ""}${(is_remaining) ? remaining_time : `${pct}%`} ${(charging) ? "󰉁" : icons[Math.min(9, Math.floor(pct / 10))]}`
             textColor: (!charging && pct <= 20) ? "#000000" : "#FF6188"
 
             color: (charging) ? "transparent" : ((pct <= 10) ? "#FF6188" : ((pct <= 20) ? "#B3FC9867" : "transparent"))
 
             TapHandler { onTapped: parent.is_remaining = !parent.is_remaining }
+
+            HoverHandler {
+                id: battertHover
+
+                cursorShape: Qt.PointingHandCursor
+            }
+
+            PopupWindow {
+                id: batteryInfo
+
+                visible: battertHover.hovered
+
+                anchor.window: battery.QsWindow.window
+                anchor.edges: Edges.Bottom
+                anchor.gravity: Edges.Bottom
+                anchor.rect: {
+                    batteryInfo.visible
+
+                    return battery.mapToItem(null, 0, 0, battery.width, battery.height + 6)
+                }
+
+                implicitHeight: 50
+
+                color: "transparent"
+                surfaceFormat.opaque: false
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 10
+
+                    color: "#E6000000"
+                    border.color: "#303030"
+                    border.width: 1
+
+                    Column {
+                        id: stats
+
+                        anchors.centerIn: parent
+                        spacing: 4
+
+                        Text {
+                            text: `CPU  ${SystemStats.cpu}%`
+                            color: (SystemStats.cpu >= 90) ? "#FF6188" : "#CDD6F4"
+                            font.family: "Comfortaa"
+                            font.pixelSize: 12
+                            font.bold: true
+                        }
+
+                        Text {
+                            text: `RAM  ${SystemStats.ram}%`
+                            color: (SystemStats.ram >= 90) ? "#FF6188" : "#CDD6F4"
+                            font.family: "Comfortaa"
+                            font.pixelSize: 12
+                            font.bold: true
+                        }
+                    }
+                }
+            }
         }
 
         BarText { // Power menu
