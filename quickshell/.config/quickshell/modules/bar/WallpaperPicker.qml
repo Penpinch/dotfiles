@@ -12,7 +12,7 @@ PanelWindow {
     id: root
 
     readonly property string root_dir: Quickshell.env("HOME") + "/Wallpapers"
-    readonly property string thumb_dir: Quickshell.env("HOME") + "./cache/wallpaper-thumbs"
+    readonly property string thumb_dir: Quickshell.env("HOME") + "/.cache/wallpaper-thumbs"
     property string current_dir: root_dir
     property var entries: []
     readonly property int per_page: 6
@@ -22,7 +22,7 @@ PanelWindow {
 
     function refresh(){
         lister.running = false;
-        lister.command = ["find", "-L", current_dir, "-mindepath", "1", "-maxdepath", "1", "-not", "-name", ".*", "-printf", "%y\t%f\n"]
+        lister.command = ["find", "-L", current_dir, "-mindepth", "1", "-maxdepth", "1", "-not", "-name", ".*", "-printf", "%y\t%f\n"]
         lister.running = true
     }
 
@@ -34,13 +34,39 @@ PanelWindow {
 
     function goUp(){ if(current_dir !== root_dir){ open_dir(current_dir.substring(0, current_dir.lastIndexOf("/"))) } }
 
-    // function parse(){}
+    function parse(output){
+        const list = []
+
+        for(const line of output.split("\n")){
+            if(!line){ continue }
+
+            const tab = line.indexOf("\t")
+            const name = line.substring(tab + 1)
+            const isDir = line.substring(0, tab) === "d"
+            const isVideo = /\.(mp4|mkv|webm|mov)$/i.test(name)
+            const isImage = /\.(png|jpe?g|webp|gif|bmp)$/i.test(name)
+
+            if(isDir || isVideo || isImage){ 
+                list.push({ 
+                    name: name, 
+                    path: current_dir + "/" + name, 
+                    isDir: isDir, 
+                    isVideo: isVideo 
+                }) 
+            }
+        }
+
+        list.sort((a, b) => (b.isDir - a.isDir) || a.name.localeCompare(b.name, undefined, { numeric: true }))
+        entries = list
+        swipe.currentIndex = 0
+    }
+
 
     function fileUrl(path){ return "file://" + path.split("/").map(encodeURIComponent).join("/") }
 
     function apply(entry){
         const script = (entry.isVideo) ? 'pkill -x mpvpaper; exec mpvpaper -o "loop no-audio hwdec=vaapi panscan=1.0" "*" "$1"' 
-        : 'pkill -x mpvpaper; exec aww img "$1" --transition-type random --transition-duration 1'
+        : 'pkill -x mpvpaper; exec awww img "$1" --transition-type random --transition-duration 1'
 
         Quickshell.execDetached(["sh", "-c", script, "sh", entry.path])
         visible = false
@@ -116,7 +142,7 @@ PanelWindow {
             Keys.onPressed: event => {
                 if(event.key === Qt.Key_Backspace){
                     root.goUp()
-                    event.acceptted = true
+                    event.accepted = true
                 }
             }
 
@@ -202,7 +228,7 @@ PanelWindow {
                                     id: tile
 
                                     required property var modelData
-                                    readonly property string thumb_path: root.thumb_dir * "/" + Qt.md5(modelData.path) + ".jpg"
+                                    readonly property string thumb_path: root.thumb_dir + "/" + Qt.md5(modelData.path) + ".jpg"
                                     property string video_thumb: ""
 
                                     width: 232
@@ -290,12 +316,12 @@ PanelWindow {
 
                 acceptedButtons: Qt.NoButton
                 onWheel: wheel => {
-                    delta += wheel.angleDelta.y || wheel.angleDelta.x;
+                    delta += wheel.angleDelta.y || wheel.angleDelta.x
 
                     if(Math.abs(delta) < 120){ return }
-                    if(delta < 0){ swipe.incrementCurrentIndex(); }
+                    if(delta < 0){ swipe.incrementCurrentIndex() }
                     else { swipe.decrementCurrentIndex() }
-                    delta = 0;
+                    delta = 0
                 }
             }
         }       
