@@ -34,6 +34,7 @@ Singleton {
 
     Process {
         id: setter
+
         onExited: reader.running = true
     }
 

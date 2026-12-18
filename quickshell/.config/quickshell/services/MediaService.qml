@@ -9,7 +9,7 @@ Singleton {
 
     readonly property var players: Mpris.players.values
     readonly property MprisPlayer player: players.find(p => p.isPlaying) ?? players[0] ?? null
-    readonly property bool isPlaying: player ? player.isPlaying : false
+    readonly property bool isPlaying: (player) ? player.isPlaying : false
 
     readonly property color accent: {
         let best = Qt.rgba(0.87, 0.87, 0.87, 1)
@@ -22,13 +22,13 @@ Singleton {
                 bestScore = score
             }
         }
-        return best.hsvValue < 0.25 ? Qt.rgba(1, 1, 1, 1) : best
+        return (best.hsvValue < 0.25) ? Qt.rgba(1, 1, 1, 1) : best
     }
 
     ColorQuantizer {
         id: quantizer
 
-        source: root.player ? root.player.trackArtUrl : ""
+        source: (root.player) ? root.player.trackArtUrl : ""
         depth: 3
         rescaleSize: 64
     }
