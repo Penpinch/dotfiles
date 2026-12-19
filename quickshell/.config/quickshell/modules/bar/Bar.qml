@@ -7,6 +7,7 @@ import Quickshell.Services.UPower
 
 import qs.services
 import "../media"
+import "../notifications"
 
 Rectangle {
     id: root
@@ -47,6 +48,15 @@ Rectangle {
         }
 
         Item { Layout.fillWidth: true }
+
+        PanelButton { // Notifications Panel
+            implicitHeight: 23
+
+            text: (Notifications.dnd) ? "󰂛" : "󰂚"
+            checked: Notifications.panel_open
+
+            onClicked: Notifications.panel_open = !Notifications.panel_open
+        }
 
         BarText { // Wallpapers
             text: "🖼️"
