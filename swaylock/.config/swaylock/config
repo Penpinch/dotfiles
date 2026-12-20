@@ -1,0 +1,40 @@
+# Fondo
+color=150f24
+
+# Indicador
+indicator-radius=110
+indicator-thickness=9
+indicator-caps-lock
+show-failed-attempts
+ignore-empty-password
+
+# Interior del círculo
+inside-color=1c1230ee
+inside-clear-color=1c1230ee
+inside-ver-color=1c1230ee
+inside-wrong-color=1c1230ee
+
+# Anillo
+ring-color=8b5cf6ff
+ring-clear-color=c4a1ffff
+ring-ver-color=a78bfaff
+ring-wrong-color=d946efff
+
+# Segmentos al teclear
+key-hl-color=c77dffff
+bs-hl-color=f0abfcff
+caps-lock-key-hl-color=e0aaffff
+caps-lock-bs-hl-color=f0abfcff
+
+# Líneas y separador
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+
+# Texto 
+text-color=e9ddffff
+text-clear-color=e9ddffff
+text-ver-color=e9ddffff
+text-wrong-color=f0abfcff
