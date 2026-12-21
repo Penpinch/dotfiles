@@ -3,6 +3,8 @@ import QtQuick
 QtObject {
     id: root
 
+    property color barBackgroundColor
+
     component TrackTheme: QtObject {
         property color textColor
     }
