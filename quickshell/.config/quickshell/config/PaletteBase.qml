@@ -1,0 +1,75 @@
+import QtQuick
+
+QtObject {
+    id: root
+
+    component TrackTheme: QtObject {
+        property color textColor
+    }
+
+    component CurrentPageTheme: QtObject {
+        property color textColor
+    }
+
+    component ClockTheme: QtObject {
+        property color backgroundColor
+        property color textColor
+    }
+
+    // component NotificationsTheme: QtObject {
+    //
+    // }
+
+    component GenericBarTextTheme: QtObject {
+        property color textColor
+    }
+
+    component WifiTheme: QtObject {
+        property color textColor
+    }
+
+    component BatteryTheme: QtObject {
+        property color textColor
+        property color alertTextColor
+        property color lowBackgroundColor
+        property color criticalBackgroundColor
+    }
+
+    component PopupWindowTheme: QtObject {
+        property color textColor
+        property color criticalTextColor
+        property color backgroundColor
+        property color borderColor
+    }
+
+    component SliderTheme: QtObject {
+        property color backgroundColor
+        property color borderColor
+        property color textColor
+        property color indicatorsColor
+    }
+
+    component CalendarTheme: QtObject {
+        property color dayNamesColor
+        property color todayBackgroundColor
+        property color todayBorderColor
+        property color textColor
+    }
+
+    component WallpaperPickerTheme: QtObject {
+        property color textColor
+        property color backgroundColor
+        property color borderColor
+    }
+
+    property TrackTheme trackTheme: TrackTheme {} 
+    property CurrentPageTheme currentPageTheme: CurrentPageTheme {}
+    property ClockTheme clockTheme: ClockTheme {}
+    property GenericBarTextTheme genericBarTextTheme: GenericBarTextTheme {}
+    property WifiTheme wifiTheme: WifiTheme {}
+    property BatteryTheme batteryTheme: BatteryTheme {}
+    property PopupWindowTheme popupWindowTheme: PopupWindowTheme {}
+    property SliderTheme sliderTheme: SliderTheme {}
+    property CalendarTheme calendarTheme: CalendarTheme {}
+    property WallpaperPickerTheme wallpaperPickerTheme: WallpaperPickerTheme {}
+}
