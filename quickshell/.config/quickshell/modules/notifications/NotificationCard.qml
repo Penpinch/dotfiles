@@ -37,7 +37,7 @@ Rectangle {
     }
 
     implicitHeight: content.implicitHeight + 22
-    radius: NotificationTheme.radius
+    radius: 10
 
     gradient: Gradient {
         orientation: Gradient.Horizontal
@@ -62,7 +62,7 @@ Rectangle {
         anchors.margins: 1
         radius: card.radius - 1
 
-        color: NotificationTheme.cardBg
+        color: Colors.notificationsTheme.cardBackgroundColor
     }
 
     HoverHandler { id: hover }
@@ -122,9 +122,9 @@ Rectangle {
                         text: card.n?.summary ?? ""
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
-                        color: NotificationTheme.border
+                        color: Colors.notificationsTheme.borderColor
                         font {
-                            family: NotificationTheme.font
+                            family: "JetBrains Mono" 
                             pixelSize: 16
                             bold: true
                         }
@@ -132,9 +132,9 @@ Rectangle {
 
                     Text {
                         text: (card.n) ? Notifications.ago(card.n) : ""
-                        color: NotificationTheme.text
+                        color: Colors.notificationsTheme.textColor
                         font {
-                            family: NotificationTheme.font
+                            family: "JetBrains Mono"
                             pixelSize: 12
                         }
                     }
@@ -158,9 +158,9 @@ Rectangle {
                     wrapMode: Text.Wrap
                     maximumLineCount: 5
                     elide: Text.ElideRight
-                    color: NotificationTheme.text
+                    color: Colors.notificationsTheme.textColor
                     font {
-                        family: NotificationTheme.font
+                        family: "JetBrains Mono"
                         pixelSize: 14
                     }
                 }

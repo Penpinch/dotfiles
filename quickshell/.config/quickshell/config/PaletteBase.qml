@@ -18,9 +18,16 @@ QtObject {
         property color textColor
     }
 
-    // component NotificationsTheme: QtObject {
-    //
-    // }
+    component NotificationsTheme: QtObject {
+        property color panelBackgroundColor
+        property color widgetBackgroundColor
+        property color borderColor
+        property color hoveredColor
+        property color accent
+        property color textColor
+        property color cardBackgroundColor
+        property color cardBorderColor
+    }
 
     component GenericBarTextTheme: QtObject {
         property color textColor
@@ -67,6 +74,7 @@ QtObject {
     property TrackTheme trackTheme: TrackTheme {} 
     property CurrentPageTheme currentPageTheme: CurrentPageTheme {}
     property ClockTheme clockTheme: ClockTheme {}
+    property NotificationsTheme notificationsTheme: NotificationsTheme {}
     property GenericBarTextTheme genericBarTextTheme: GenericBarTextTheme {}
     property WifiTheme wifiTheme: WifiTheme {}
     property BatteryTheme batteryTheme: BatteryTheme {}

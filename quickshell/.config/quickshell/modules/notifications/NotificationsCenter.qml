@@ -21,12 +21,7 @@ PanelWindow {
 
     visible: Notifications.panel_open
 
-    anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true 
-    }
+    anchors { top: true; bottom: true; left: true; right: true }
 
     color: "transparent"
 
@@ -80,8 +75,8 @@ PanelWindow {
 
         width: 390
 
-        color: NotificationTheme.ccBg
-        border.color: NotificationTheme.border
+        color:  Colors.notificationsTheme.panelBackgroundColor
+        border.color: Colors.notificationsTheme.borderColor
         topLeftRadius: 16
         bottomLeftRadius: 16
         focus: true
@@ -191,10 +186,10 @@ PanelWindow {
                         Layout.fillWidth: true
 
                         text: "Notifications"
-                        color: NotificationTheme.border
+                        color: Colors.notificationsTheme.borderColor
 
                         font {
-                            family: NotificationTheme.font
+                            family: "JetBrains Mono"
                             pixelSize: 16
                             bold: true
                         }
@@ -234,11 +229,11 @@ PanelWindow {
                         visible: list.count === 0
 
                         text: "No Notifications"
-                        color: NotificationTheme.text
+                        color: Colors.notificationsTheme.textColor
                         opacity: 0.5
 
                         font {
-                            family: NotificationTheme.font
+                            family: "JetBrains Mono"
                             pixelSize: 14
                         }
                     }

@@ -17,6 +17,7 @@ Singleton {
     readonly property var trackTheme: current.trackTheme
     readonly property var currentPageTheme: current.currentPageTheme
     readonly property var clockTheme: current.clockTheme
+    readonly property var notificationsTheme: current.notificationsTheme
     readonly property var genericBarTextTheme: current.genericBarTextTheme
     readonly property var wifiTheme: current.wifiTheme
     readonly property var batteryTheme: current.batteryTheme

@@ -12,10 +12,10 @@ Rectangle {
 
     Layout.fillWidth: true
     implicitHeight: column.implicitHeight + padding * 2
-    radius: NotificationTheme.radius + 4
+    radius: 14
 
-    color: NotificationTheme.widgetBg
-    border.color: NotificationTheme.cardBorder
+    color: Colors.notificationsTheme.widgetBackgroundColor
+    border.color: Colors.notificationsTheme.cardBorderColor
 
     Behavior on implicitHeight { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
 

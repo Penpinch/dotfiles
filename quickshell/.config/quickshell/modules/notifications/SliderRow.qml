@@ -14,7 +14,7 @@ RowLayout {
 
     Text {
         text: row.icon
-        color: NotificationTheme.text
+        color: Colors.notificationsTheme.textColor
         font.pixelSize: 18
     }
 
@@ -38,7 +38,7 @@ RowLayout {
                 height: parent.height
                 radius: 3
 
-                color: NotificationTheme.border
+                color: Colors.notificationsTheme.borderColor
             }
         }
 
@@ -49,7 +49,7 @@ RowLayout {
             implicitHeight: 16
             radius: 8
     
-            color: NotificationTheme.text
+            color: Colors.notificationsTheme.textColor
         }
     }
 

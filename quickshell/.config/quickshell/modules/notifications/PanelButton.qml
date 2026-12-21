@@ -11,18 +11,18 @@ Rectangle {
 
     implicitWidth: label.implicitWidth + 24
     implicitHeight: 34
-    radius: NotificationTheme.radius
+    radius: 10
 
-    border.color: NotificationTheme.border
-    color: (checked) ? NotificationTheme.accent : ((area.containsMouse) ? NotificationTheme.hover : NotificationTheme.cardBg)
+    border.color: Colors.notificationsTheme.borderColor
+    color: (checked) ? Colors.notificationsTheme.accent : ((area.containsMouse) ? Colors.notificationsTheme.hoveredColor : Colors.notificationsTheme.cardBackgroundColor)
 
     Text {
         id: label
 
         anchors.centerIn: parent
 
-        color: NotificationTheme.text
-        font.family: NotificationTheme.font
+        color: Colors.notificationsTheme.textColor
+        font.family: "JetBrains Mono"
         font.pixelSize: 14
     }
 

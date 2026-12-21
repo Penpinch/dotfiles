@@ -14,6 +14,17 @@ PaletteBase {
         textColor: "#B464F5"
     }
 
+    notificationsTheme {
+        panelBackgroundColor: Qt.alpha("#140E1E", 00.88)
+        widgetBackgroundColor: Qt.alpha("#241C36", 0.9)
+        borderColor: "#B388FF"
+        hoveredColor: Qt.alpha("#B388FF", 0.1)
+        accent: "#7E57C2"
+        textColor: "#E4D9F7"
+        cardBackgroundColor: Qt.alpha("#1A1328", 0.95)
+        cardBorderColor: Qt.alpha("#B388FF", 0.35)
+    }
+
     genericBarTextTheme.textColor: "#AB9DF2" 
 
     wifiTheme.textColor: "#FFD866"
