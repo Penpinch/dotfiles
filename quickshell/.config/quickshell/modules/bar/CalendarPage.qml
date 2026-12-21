@@ -29,6 +29,11 @@ Item {
         viewYear = y
     }
 
+    property color daysRowColor: "#F5F7FF"
+    property color dayBackgroundColor: "#000000" 
+    property color dayBorderColor: "#000000"
+    property color textColor: "#F5F7FF"
+
     ColumnLayout {
         anchors.left: parent.left
         anchors.right: parent.right
@@ -40,7 +45,7 @@ Item {
 
             Text {
                 text: "‹"
-                color: "#B464F5"
+                color: root.dayBorderColor
                 font.pixelSize: 22
                 font.bold: true
 
@@ -55,7 +60,7 @@ Item {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
 
-                color: "#CDD6F4"
+                color: root.daysRowColor
                 font.family: "Comfortaa"
                 font.pixelSize: 14
                 font.bold: true
@@ -68,7 +73,7 @@ Item {
 
             Text {
                 text: "›"
-                color: "#B464F5"
+                color: root.dayBorderColor
                 font.pixelSize: 22
                 font.bold: true
 
@@ -90,7 +95,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
 
                 text: model.narrowName
-                color: "#A6ADC8"
+                color: root.daysRowColor
                 font.family: "Iosevka"
                 font.pixelSize: 12
                 font.bold: true
@@ -115,19 +120,19 @@ Item {
                 Rectangle {  // Today
                     anchors.centerIn: parent
                     width: 30
-                    height: 30
+                    height: width
                     radius: 15
 
                     visible: cell.model.today
-                    color: "#3E0178"
-                    border.color: "#B464F5"
+                    color: root.dayBackgroundColor
+                    border.color: root.dayBorderColor
                 }
 
                 Text {
                     anchors.centerIn: parent
 
                     text: cell.model.day
-                    color: (cell.model.today) ? "#FFFFFF" : "#CDD6F4"
+                    color: (cell.model.today) ? root.textColor : Qt.darker(root.textColor, 1.20)
                     opacity: (cell.model.month === grid.month) ? 1 : 0.25
                     font.family: "Iosevka"
                     font.pixelSize: 13

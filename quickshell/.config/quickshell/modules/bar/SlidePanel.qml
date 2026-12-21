@@ -4,6 +4,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Wayland
 
+import qs.config
 import "../media"
 
 PanelWindow {
@@ -20,15 +21,13 @@ PanelWindow {
         calendarPage.reset()
     }
 
-    anchors { 
-        top: true
-        bottom: true
-        left: true
-        right: true 
-    }
+    anchors { top: true; bottom: true; left: true; right: true }
 
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
+    property color backgroundColor: Colors.sliderTheme.backgroundColor
+    property color borderColor: Colors.sliderTheme.borderColor
+    property color currentPageColor: Colors.sliderTheme.indicatorsColor
 
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "swipeview-popup"
@@ -59,8 +58,8 @@ PanelWindow {
             height: 450
             radius: 16
 
-            color: "#E6000000"
-            border.color: "#303030"
+            color: popup.backgroundColor
+            border.color: popup.borderColor
             border.width: 1
 
             MouseArea { anchors.fill: parent }
@@ -82,7 +81,14 @@ PanelWindow {
 
                 MusicPlayer {}
 
-                CalendarPage { id: calendarPage }
+                CalendarPage {
+                    id: calendarPage
+
+                    daysRowColor: Colors.calendarTheme.dayNamesColor
+                    dayBackgroundColor: Colors.calendarTheme.todayBackgroundColor
+                    dayBorderColor: Colors.calendarTheme.todayBorderColor
+                    textColor: Colors.calendarTheme.textColor
+                }
 
                 Item {} // Other thing
             }
@@ -104,7 +110,7 @@ PanelWindow {
                     implicitHeight: 7
                     radius: 4
 
-                    color: (index === dots.currentIndex) ? "#B464F5" : "#555555"
+                    color: (index === dots.currentIndex) ? popup.currentPageColor : "#555555"
                 }
             }
         }

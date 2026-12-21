@@ -6,6 +6,7 @@ import Quickshell.Bluetooth
 import Quickshell.Services.UPower
 
 import qs.services
+import qs.config
 import "../media"
 import "../notifications"
 
@@ -16,13 +17,25 @@ Rectangle {
     height: parent.height
     radius: 25
 
-    color: "#80000000"
+    color: Colors.current.barBackgroundColor
 
     Clock { anchors.centerIn: parent }
 
-    PowerMenu { id: powerMenu }
+    PowerMenu {
+        id: powerMenu 
 
-    WallpaperPicker { id:wallpapers }
+        backgroundColor: Colors.popupWindowTheme.backgroundColor
+        borderColor: Colors.popupWindowTheme.borderColor
+        textColor: Colors.popupWindowTheme.textColor
+    }
+
+    WallpaperPicker {
+        id:wallpapers
+
+        backgroundColor: Colors.wallpaperPickerTheme.backgroundColor
+        borderColor: Colors.wallpaperPickerTheme.borderColor
+        textColor: Colors.wallpaperPickerTheme.textColor
+    }
 
     RowLayout {
         anchors.fill: parent
@@ -37,14 +50,14 @@ Rectangle {
             Layout.alignment: Qt.AlignVCenter
 
             text: (MediaService.player) ? [MediaService.player.trackArtist, MediaService.player.trackTitle].filter(Boolean).join(" - ") : ""
-            color: "#FF6188"
+            color: Colors.trackTheme.textColor
         }
 
         BarText { // Niri current page
             Layout.maximumWidth: 350
 
             text: Niri.title
-            textColor: "#A9DC76"
+            textColor: Colors.currentPageTheme.textColor
         }
 
         Item { Layout.fillWidth: true }
@@ -73,11 +86,11 @@ Rectangle {
             id: bluetooth
 
             readonly property var adapter: Bluetooth.defaultAdapter
-            readonly property var connected_devices : (adapter) ? Bluetooth.devices.values.filter(d => d.connected) : []
+            readonly property var connected_devices: (adapter) ? Bluetooth.devices.values.filter(d => d.connected) : []
             readonly property int connected: connected_devices.length
 
             text: (connected > 0) ? `󰂱 ${connected}` : "󰂯"
-            textColor: "#AB9DF2"
+            textColor: Colors.genericBarTextTheme.textColor
             fontSize: 14
 
             MouseArea {
@@ -112,7 +125,7 @@ Rectangle {
                     anchors.fill: parent
                     radius: 10
 
-                    color: "#E6000000"
+                    color: Colors.popupWindowTheme.backgroundColor
                     border.color: "#303030"
                     border.width: 1
 
@@ -128,7 +141,7 @@ Rectangle {
                             delegate: Text {
                                 required property var modelData
 
-                                color: "#CDD6F4"
+                                color: Colors.popupWindowTheme.textColor
                                 font.family: "Comfortaa"
                                 font.pixelSize: 12
                                 font.bold: true
@@ -142,7 +155,7 @@ Rectangle {
 
         BarText { // Wifi
             text: "󰖩"
-            textColor: "#AB9DF2"
+            textColor: Colors.genericBarTextTheme.textColor
             fontSize: 14
 
             MouseArea {
@@ -155,7 +168,7 @@ Rectangle {
 
         BarText { // Conneccted wifi 
             text: (Network.kind === "wifi") ? `${Network.ssid} (${Network.signal}%) 󰖩` : ((Network.kind === "ethernet") ? "Ethernet 󰈀" : "Disconnected ⚠")
-            textColor: "#FFD866"
+            textColor: Colors.wifiTheme.textColor
         }
 
         BarText { // Power Profiles
@@ -178,7 +191,7 @@ Rectangle {
             }
 
             text: icon
-            textColor: "#AB9DF2"
+            textColor: Colors.genericBarTextTheme.textColor
 
             MouseArea {
                 anchors.fill: parent
@@ -220,9 +233,9 @@ Rectangle {
             visible: dev.isPresent
 
             text: `${(alert) ? "󰀨 " : ""}${(is_remaining) ? remaining_time : `${pct}%`} ${(charging) ? "󰉁" : icons[Math.min(9, Math.floor(pct / 10))]}`
-            textColor: (!charging && pct <= 20) ? "#000000" : "#FF6188"
+            textColor: (!charging && pct <= 20) ? Colors.batteryTheme.alertTextColor : Colors.batteryTheme.textColor
 
-            color: (charging) ? "transparent" : ((pct <= 10) ? "#FF6188" : ((pct <= 20) ? "#B3FC9867" : "transparent"))
+            color: (charging) ? "transparent" : ((pct <= 10) ? Colors.batteryTheme.criticalBackgroundColor : ((pct <= 20) ? Colors.batteryTheme.lowBackgroundColor : "transparent"))
 
             TapHandler { onTapped: parent.is_remaining = !parent.is_remaining }
 
@@ -255,8 +268,8 @@ Rectangle {
                     anchors.fill: parent
                     radius: 10
 
-                    color: "#E6000000"
-                    border.color: "#303030"
+                    color: Colors.popupWindowTheme.backgroundColor
+                    border.color: Colors.popupWindowTheme.borderColor
                     border.width: 1
 
                     Column {
@@ -267,7 +280,7 @@ Rectangle {
 
                         Text {
                             text: `CPU  ${SystemStats.cpu}%`
-                            color: (SystemStats.cpu >= 90) ? "#FF6188" : "#CDD6F4"
+                            color: (SystemStats.cpu >= 90) ? Colors.popupWindowTheme.criticalTextColor : Colors.popupWindowTheme.textColor
                             font.family: "Comfortaa"
                             font.pixelSize: 12
                             font.bold: true
@@ -275,7 +288,7 @@ Rectangle {
 
                         Text {
                             text: `RAM  ${SystemStats.ram}%`
-                            color: (SystemStats.ram >= 90) ? "#FF6188" : "#CDD6F4"
+                            color: (SystemStats.ram >= 90) ? Colors.popupWindowTheme.criticalTextColor : Colors.popupWindowTheme.textColor
                             font.family: "Comfortaa"
                             font.pixelSize: 12
                             font.bold: true

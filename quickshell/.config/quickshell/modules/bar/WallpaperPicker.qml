@@ -73,18 +73,18 @@ PanelWindow {
     }
 
     visible: false
+
     color: "transparent"
+    property color backgroundColor: "#000000"
+    property color folderbackgroundColor: Qt.lighter(backgroundColor, 1.44)
+    property color borderColor: "#FFFFFF"
+    property color textColor: "#FFFFFF"
 
     exclusiveZone: 0
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
-    anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-    }
+    anchors { top: true; bottom: true; left: true; right: true }
 
     onVisibleChanged: {
         if(visible){
@@ -122,10 +122,10 @@ PanelWindow {
         height: 342
         radius: 14
 
-        color: "#2D2A2E"
+        color: root.backgroundColor
 
         border.width: 1
-        border.color: "#403E41"
+        border.color: root.folderbackgroundColor
 
         MouseArea { anchors.fill: parent }
 
@@ -159,7 +159,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
             
                     text: "‹ Back"
-                    color: "#AB9DF2"
+                    color: root.borderColor
                     font.family: "Rubik"
                     font.pixelSize: 15
 
@@ -180,7 +180,7 @@ PanelWindow {
                     elide: Text.ElideMiddle
 
                     text: "Wallpapers" + root.current_dir.substring(root.root_dir.length)
-                    color: "#FCFCFC"
+                    color: root.textColor
                     font .family: "Rubik"
                     font.pixelSize: 16
                     font.bold: true
@@ -191,7 +191,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
 
                     text: (swipe.currentIndex + 1) + " / " + root.page_count
-                    color: "#939293"
+                    color: root.textColor
                     font.family: "Rubik"
                     font.pixelSize: 13
                 }
@@ -235,18 +235,17 @@ PanelWindow {
                                     height: 131
                                     radius: 10
 
-                                    color: "#403E41"
+                                    color: root.folderbackgroundColor
                                     border.width: (hover.containsMouse) ? 3 : 0
-                                    border.color: "#AB9DF2"
+                                    border.color: root.borderColor
 
                                     Process {
                                         running: tile.modelData.isVideo
                                         command: ["sh", "-c", '[ -f "$2" ] && exit 0; mkdir -p "${2%/*}"; t="$2.$$.jpg"; ' +
                                             'for s in 1 0; do ffmpeg -loglevel error -y -ss $s -i "$1" -frames:v 1 -vf scale=480:-2 "$t"; ' +
                                             '[ -s "$t" ] && break; done; mv "$t" "$2"', "sh", tile.modelData.path, tile.thumb_path]
-                                        onExited: code => {
-                                            if(code === 0){ tile.video_thumb = root.fileUrl(tile.thumb_path) }
-                                        }
+
+                                        onExited: code => { if(code === 0){ tile.video_thumb = root.fileUrl(tile.thumb_path) } }
                                     }
 
                                     Image {
@@ -274,7 +273,7 @@ PanelWindow {
                                         width: parent.width
                                         height: 24
 
-                                        color: "#C02D2A2E"
+                                        color: Qt.alpha(root.backgroundColor, 0.72)
 
                                         Text {
                                             anchors.fill: parent
@@ -284,7 +283,7 @@ PanelWindow {
 
                                             elide: Text.ElideMiddle
                                             text: ((tile.modelData.isVideo) ? "▶ " : "") + tile.modelData.name
-                                            color: "#FCFCFA"
+                                            color: root.textColor
                                             font.family: "Rubik"
                                             font.pixelSize: 12
                                         }

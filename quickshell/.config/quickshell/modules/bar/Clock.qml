@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.services
+import qs.config
 
 Rectangle {
     id: root
@@ -10,7 +11,8 @@ Rectangle {
     implicitHeight: row.implicitHeight + 3
     radius: 16
 
-    color: "#3E0178"
+    color: Colors.clockTheme.backgroundColor
+    property color textColor: Colors.clockTheme.textColor
 
     RowLayout {
         id: row
@@ -20,8 +22,7 @@ Rectangle {
 
         Text { // Time
             text: ` ${Time.hours}:${Time.minutes} ${Time.period} `
-            color: "#B464F5"
-
+            color: root.textColor
             font.family: "Iosevka"
             font.pixelSize: 12
             font.bold: true
@@ -31,14 +32,13 @@ Rectangle {
             Layout.preferredWidth: 1
             Layout.preferredHeight: 12
 
-            color: "#B464F5"
+            color: root.textColor
             opacity: 0.4
         }
 
         Text { // Date
             text: ` ${Time.day}/${Time.month}/${Time.year} `
-            color: "#B464F5"
-
+            color: root.textColor
             font.family: "Iosevka"
             font.pixelSize: 12
             font.bold: true

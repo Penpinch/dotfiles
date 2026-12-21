@@ -12,6 +12,7 @@ PanelWindow {
     visible: false
 
     function toggle(){ visible = !visible }
+
     function run(command){
         visible = false
         Quickshell.execDetached(command)
@@ -24,16 +25,14 @@ PanelWindow {
         { label: "Hibernar", icon: "❄ ", command: ["systemctl", "hibernate"] }
     ]
 
-    anchors { 
-        top: true 
-        bottom: true
-        left: true
-        right: true
-    }
+    anchors { top: true; bottom: true; left: true; right: true }
 
     exclusionMode: ExclusionMode.Ignore
 
     color: "transparent"
+    property color backgroundColor: "transparent"
+    property color borderColor: "transparent"
+    property color textColor: "#FFFFFF"
 
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "power-menu"
@@ -63,8 +62,8 @@ PanelWindow {
             height: column.implicitHeight + 16
             radius: 16
 
-            color: "#E6000000"
-            border.color: "#303030"
+            color: Qt.alpha(menu.backgroundColor, 0.9)
+            border.color: menu.borderColor
             border.width: 1
 
             MouseArea { anchors.fill: parent }
@@ -88,7 +87,7 @@ PanelWindow {
                         implicitHeight: 34
                         radius: 10
 
-                        color: (hover.hovered) ? "#303030" : "transparent"
+                        color: (hover.hovered) ? menu.borderColor : "transparent"
 
                         Behavior on color { ColorAnimation { duration: 100 } }
 
@@ -99,8 +98,7 @@ PanelWindow {
 
                             Text {
                                 text: entry.modelData.icon
-
-                                color: entry.modelData.color ?? "#FFFFFF"
+                                color: entry.modelData.color ?? menu.textColor
                                 font.pixelSize: 14
                             }
 
@@ -108,7 +106,7 @@ PanelWindow {
                                 Layout.fillWidth: true
 
                                 text: entry.modelData.label
-                                color: "#FFFFFF"
+                                color: menu.textColor
                                 font.family: "Comfortaa"
                                 font.pixelSize: 12
                                 font.bold: true
@@ -117,6 +115,7 @@ PanelWindow {
 
                         HoverHandler {
                             id: hover
+
                             cursorShape: Qt.PointingHandCursor
                         }
 
