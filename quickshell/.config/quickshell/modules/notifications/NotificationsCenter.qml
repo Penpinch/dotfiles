@@ -186,7 +186,7 @@ PanelWindow {
                         Layout.fillWidth: true
 
                         text: "Notifications"
-                        color: Colors.notificationsTheme.borderColor
+                        color: Colors.notificationsTheme.textColor
 
                         font {
                             family: "JetBrains Mono"

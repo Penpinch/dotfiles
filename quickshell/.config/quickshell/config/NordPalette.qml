@@ -1,0 +1,65 @@
+import QtQuick
+
+PaletteBase {
+    id: root
+
+    barBackgroundColor: Qt.alpha("#2E3440", 0.5)
+
+    trackTheme.textColor: "#D8DEF9"
+    
+    currentPageTheme.textColor: "#88C0D0"
+
+    clockTheme {
+        backgroundColor: "#3B4252"
+        textColor: "#D8DEF9"
+    }
+
+    notificationsTheme { // not yet
+        panelBackgroundColor: Qt.alpha("#2E3440", 0.9)
+        widgetBackgroundColor: Qt.alpha("#3B4252", 0.9)
+        borderColor: "#2E3440"
+        hoveredColor: Qt.alpha("#434C5E", 0.7)
+        accent: "#5E81AC"
+        textColor: "#D8DEE9"
+        cardBackgroundColor: Qt.alpha("#4C566A", 0.95)
+        cardBorderColor: Qt.alpha("#434C5E", 0.35)
+    }
+
+    genericBarTextTheme.textColor: "#81A1C1"
+
+    wifiTheme.textColor: "#D8DEF9"
+
+    batteryTheme {
+        textColor: "#D8DEF9"
+        alertTextColor: root.barBackgroundColor
+        lowBackgroundColor: Qt.alpha("#EBCB8B", 0.7)
+        criticalBackgroundColor: "#BF616A"
+    }
+    
+    popupWindowTheme {
+        textColor: "#E5E9F0"
+        criticalTextColor: "#BF616A"
+        backgroundColor: Qt.alpha("#3B4252", 0.9)
+        borderColor: "#4C566A"
+    }
+
+    sliderTheme {
+        backgroundColor: Qt.alpha("#3B4252", 0.9)
+        borderColor: "#4C566A"
+        indicatorsColor: "#5E81AC"
+    }
+
+    calendarTheme {
+        dayNamesColor: "#B8DEE9"
+        todayBackgroundColor: "#81A1C1"
+        todayBorderColor: "#5E81AC"
+        textColor: "#E5E9F0"
+    }
+
+    wallpaperPickerTheme {
+        textColor: "#E5E9F0"
+        backgroundColor: "#3B4252"
+        borderColor: "#4C566A"
+    }
+}
+

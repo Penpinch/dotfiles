@@ -72,7 +72,9 @@ Rectangle {
         }
 
         BarText { // Wallpapers
-            text: "🖼️"
+            text: "󰋩"
+            textColor: Colors.genericBarTextTheme.textColor
+            fontSize: 14
 
             MouseArea {
                 anchors.fill: parent
