@@ -3,6 +3,12 @@ import QtQuick
 QtObject {
     id: root
 
+    property var preview: [
+        ["#111111", "#222222", "#333333"],
+        ["#555555", "#777777", "#999999"],
+        ["#BBBBBB", "#DDDDDD", "#FFFFFF"]
+    ]
+
     property color barBackgroundColor
 
     component TrackTheme: QtObject {
@@ -65,7 +71,7 @@ QtObject {
         property color textColor
     }
 
-    component WallpaperPickerTheme: QtObject {
+    component PickersTheme: QtObject {
         property color textColor
         property color backgroundColor
         property color borderColor
@@ -81,5 +87,5 @@ QtObject {
     property PopupWindowTheme popupWindowTheme: PopupWindowTheme {}
     property SliderTheme sliderTheme: SliderTheme {}
     property CalendarTheme calendarTheme: CalendarTheme {}
-    property WallpaperPickerTheme wallpaperPickerTheme: WallpaperPickerTheme {}
+    property PickersTheme pickersTheme: PickersTheme {}
 }

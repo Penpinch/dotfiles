@@ -32,9 +32,17 @@ Rectangle {
     WallpaperPicker {
         id:wallpapers
 
-        backgroundColor: Colors.wallpaperPickerTheme.backgroundColor
-        borderColor: Colors.wallpaperPickerTheme.borderColor
-        textColor: Colors.wallpaperPickerTheme.textColor
+        backgroundColor: Colors.pickersTheme.backgroundColor
+        borderColor: Colors.pickersTheme.borderColor
+        textColor: Colors.pickersTheme.textColor
+    }
+
+    PalettePicker {
+        id: palettePicker
+
+        backgroundColor: Colors.pickersTheme.backgroundColor
+        borderColor: Colors.pickersTheme.borderColor
+        textColor: Colors.pickersTheme.textColor
     }
 
     RowLayout {
@@ -70,6 +78,20 @@ Rectangle {
 
             onClicked: Notifications.panel_open = !Notifications.panel_open
         }
+
+        BarText { // Palettes
+            text: "🖌"
+            textColor: Colors.genericBarTextTheme.textColor
+            fontSize: 12
+
+            MouseArea {
+                anchors.fill: parent
+        
+                cursorShape: Qt.PointingHandCursor
+                onClicked: palettePicker.toggle()
+            }
+        }
+
 
         BarText { // Wallpapers
             text: "󰋩"
