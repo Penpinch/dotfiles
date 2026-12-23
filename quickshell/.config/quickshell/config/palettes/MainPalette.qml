@@ -1,7 +1,14 @@
 import QtQuick
+import ".."
 
 PaletteBase {
     id: root
+
+    preview: [
+        ["#140E1E", "#241C36", "#3E0178"],
+        ["#7E57C2", "#B464F5", "#AB9DF2"],
+        ["#FF6188", "#FFD866", "#A9DC76"]
+    ]
 
     barBackgroundColor: Qt.alpha("#000000", 0.5)
 
@@ -56,7 +63,7 @@ PaletteBase {
         textColor: "#F5F7FF"
     }
 
-    wallpaperPickerTheme {
+    pickersTheme {
         textColor: "#FCFCFC"
         backgroundColor: "#2D2A2D"
         borderColor: "#AB9DF2"
