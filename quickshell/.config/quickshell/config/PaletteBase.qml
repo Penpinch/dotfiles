@@ -33,6 +33,7 @@ QtObject {
         property color textColor
         property color cardBackgroundColor
         property color cardBorderColor
+        property var gradientColors
     }
 
     component GenericBarTextTheme: QtObject {

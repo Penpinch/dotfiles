@@ -14,7 +14,7 @@ Rectangle {
     required property var n
     readonly property bool hovered: hover.hovered
     readonly property bool critical: n?.urgency === NotificationUrgency.Critical
-    readonly property var colors: ["#FF3C3C", "#FF7B3C", "#FFB03C", "#A3EE43", "#3CA3FF", "#7B3CFF"]
+    readonly property var colors: Colors.notificationsTheme.gradientColors
     property real t: 0
 
     readonly property string picture: {

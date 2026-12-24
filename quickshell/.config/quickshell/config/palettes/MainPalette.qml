@@ -22,14 +22,15 @@ PaletteBase {
     }
 
     notificationsTheme {
-        panelBackgroundColor: Qt.alpha("#140E1E", 00.88)
-        widgetBackgroundColor: Qt.alpha("#241C36", 0.9)
-        borderColor: "#B388FF"
-        hoveredColor: Qt.alpha("#B388FF", 0.1)
-        accent: "#7E57C2"
-        textColor: "#E4D9F7"
-        cardBackgroundColor: Qt.alpha("#1A1328", 0.95)
-        cardBorderColor: Qt.alpha("#B388FF", 0.35)
+        panelBackgroundColor: Qt.alpha("#0F1124", 0.88)
+        widgetBackgroundColor: Qt.alpha("#1E2140", 0.9)
+        borderColor: "#8C9EFF"
+        hoveredColor: Qt.alpha("#8C9EFF", 0.1)
+        accent: "#5C6BC0"
+        textColor: "#DDE1F9"
+        cardBackgroundColor: Qt.alpha("#141730", 0.95)
+        cardBorderColor: Qt.alpha("#8C9EFF", 0.35)
+        gradientColors: ["#FF3C3C", "#FF7B3C", "#FFB03C", "#A3EE43", "#3CA3FF", "#7B3CFF"]
     }
 
     genericBarTextTheme.textColor: "#AB9DF2" 

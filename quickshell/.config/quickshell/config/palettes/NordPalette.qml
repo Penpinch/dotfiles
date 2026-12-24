@@ -21,7 +21,7 @@ PaletteBase {
         textColor: "#D8DEF9"
     }
 
-    notificationsTheme { // not yet
+    notificationsTheme {
         panelBackgroundColor: Qt.alpha("#2E3440", 0.9)
         widgetBackgroundColor: Qt.alpha("#3B4252", 0.9)
         borderColor: "#2E3440"
@@ -30,6 +30,7 @@ PaletteBase {
         textColor: "#D8DEE9"
         cardBackgroundColor: Qt.alpha("#4C566A", 0.95)
         cardBorderColor: Qt.alpha("#434C5E", 0.35)
+        gradientColors: ["#B48EAD", "#5E81AC", "#81A1C1", "#88C0D0", "#8FBCBB", "#ECEFF4"]
     }
 
     genericBarTextTheme.textColor: "#81A1C1"
