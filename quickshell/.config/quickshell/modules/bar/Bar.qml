@@ -7,6 +7,7 @@ import Quickshell.Services.UPower
 
 import qs.services
 import qs.config
+
 import "../media"
 import "../notifications"
 
@@ -27,22 +28,6 @@ Rectangle {
         backgroundColor: Colors.popupWindowTheme.backgroundColor
         borderColor: Colors.popupWindowTheme.borderColor
         textColor: Colors.popupWindowTheme.textColor
-    }
-
-    WallpaperPicker {
-        id:wallpapers
-
-        backgroundColor: Colors.pickersTheme.backgroundColor
-        borderColor: Colors.pickersTheme.borderColor
-        textColor: Colors.pickersTheme.textColor
-    }
-
-    PalettePicker {
-        id: palettePicker
-
-        backgroundColor: Colors.pickersTheme.backgroundColor
-        borderColor: Colors.pickersTheme.borderColor
-        textColor: Colors.pickersTheme.textColor
     }
 
     RowLayout {
@@ -77,33 +62,6 @@ Rectangle {
             checked: Notifications.panel_open
 
             onClicked: Notifications.panel_open = !Notifications.panel_open
-        }
-
-        BarText { // Palettes
-            text: "🖌"
-            textColor: Colors.genericBarTextTheme.textColor
-            fontSize: 12
-
-            MouseArea {
-                anchors.fill: parent
-        
-                cursorShape: Qt.PointingHandCursor
-                onClicked: palettePicker.toggle()
-            }
-        }
-
-
-        BarText { // Wallpapers
-            text: "󰋩"
-            textColor: Colors.genericBarTextTheme.textColor
-            fontSize: 14
-
-            MouseArea {
-                anchors.fill: parent
-        
-                cursorShape: Qt.PointingHandCursor
-                onClicked: wallpapers.toggle()
-            }
         }
 
         BarText { // Bluetooth adapter
@@ -150,7 +108,7 @@ Rectangle {
                     radius: 10
 
                     color: Colors.popupWindowTheme.backgroundColor
-                    border.color: "#303030"
+                    border.color: Colors.popupWindowTheme.borderColor
                     border.width: 1
 
                     Column {
