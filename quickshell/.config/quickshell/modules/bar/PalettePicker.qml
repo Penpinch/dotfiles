@@ -173,18 +173,39 @@ Item {
     }
 
     MouseArea {
+        id: wheelArea
+
         property int delta: 0
+        property bool locked: false
 
         anchors.fill: swipe
-
         acceptedButtons: Qt.NoButton
+
+        Timer {
+            id: cooldown
+
+            interval: 250
+            onTriggered: {
+                wheelArea.locked = false
+                wheelArea.delta = 0
+            }
+        }
+
         onWheel: wheel => {
-            delta += wheel.angleDelta.y || wheel.angleDelta.x
+            cooldown.restart()
+            if(locked){ return }
+
+            const x = wheel.angleDelta.x
+            const y = wheel.angleDelta.y
+            delta += (Math.abs(x) > Math.abs(y)) ? x : y
 
             if(Math.abs(delta) < 120){ return }
+
             if(delta < 0){ swipe.incrementCurrentIndex() }
             else { swipe.decrementCurrentIndex() }
+
             delta = 0
+            locked = true
         }
     }
 }
