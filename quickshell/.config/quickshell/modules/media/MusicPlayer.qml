@@ -12,7 +12,7 @@ Rectangle {
     Binding {
         target: root.SwipeView.view
         property: "interactive"
-        value: !progressSlider.pressed
+        value: !progressSlider.pressed && !trackInfo.sliderPressed && !trackInfo.captureSwipe
         when: root.SwipeView.view !== null
     }
 
@@ -32,9 +32,17 @@ Rectangle {
         spacing: 0
         
         TrackInfo {
+            id: trackInfo
+
             title: MediaService.player?.trackTitle || "Unknown title"
             artist: MediaService.player?.trackArtist || "Unknown artist"
             artUrl: MediaService.player?.trackArtUrl || ""
+
+            accent: MediaService.accent
+            playerCount: MediaService.players.length
+            playerIndex: MediaService.playerIndex
+
+            onPlayerSelected: index => MediaService.selectPlayer(index)
         }
 
         TrackSlider {

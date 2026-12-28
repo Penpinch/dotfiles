@@ -8,7 +8,9 @@ Singleton {
     id: root
 
     readonly property var players: Mpris.players.values
-    readonly property MprisPlayer player: players.find(p => p.isPlaying) ?? players[0] ?? null
+    property MprisPlayer selected: null
+    readonly property MprisPlayer player: (players.includes(selected)) ? selected : players.find(p => p.isPlaying) ?? players[0] ?? null
+    readonly property int playerIndex: Math.max(0, players.indexOf(player))
     readonly property bool isPlaying: (player) ? player.isPlaying : false
 
     readonly property color accent: {
@@ -24,6 +26,8 @@ Singleton {
         }
         return (best.hsvValue < 0.25) ? Qt.rgba(1, 1, 1, 1) : best
     }
+
+    function selectPlayer(index){ selected = players[index] ?? null }
 
     ColorQuantizer {
         id: quantizer
