@@ -22,9 +22,18 @@ Rectangle {
     property int playerCount: 0
     property int playerIndex: 0
     readonly property bool sliderPressed: playerSlider.pressed
-    readonly property bool captureSwipe: playerCount > 1 && artHover.hovered
+    property bool pageSettled: true
+    property bool swipeReady: false
+    readonly property bool capturingSwipe: swipeReady && playerCount > 1 && artHover.hovered
 
     signal playerSelected(int index)
+
+    onPageSettledChanged: {
+        swipeReady = false
+        gestureEnd.restart()
+    }
+
+    Component.onCompleted: gestureEnd.start()
 
     HoverHandler { id: artHover }
 
@@ -35,12 +44,14 @@ Rectangle {
         target: null
         enabled: image.playerCount > 1
 
+        blocking: image.swipeReady
+
         property real accumulated: 0
         property bool locked: false
 
         onWheel: event => {
             gestureEnd.restart()
-            if(locked){ return }
+            if(!image.swipeReady || locked){ return }
 
             const dx = event.angleDelta.x
             const dy = event.angleDelta.y
@@ -65,6 +76,7 @@ Rectangle {
         onTriggered: {
             swipeHandler.accumulated = 0
             swipeHandler.locked = false
+            image.swipeReady = image.pageSettled
         }
     }
 

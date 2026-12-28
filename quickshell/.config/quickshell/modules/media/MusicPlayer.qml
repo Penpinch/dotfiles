@@ -9,10 +9,18 @@ Rectangle {
 
     color: "#00000000"
 
+    readonly property bool settled: { 
+        const view = root.SwipeView.view
+
+        if(!view){ return }
+
+        return root.SwipeView.isCurrentItem && Math.abs(view.contentItem.contentX - root.x) < 1
+    }
+
     Binding {
         target: root.SwipeView.view
         property: "interactive"
-        value: !progressSlider.pressed && !trackInfo.sliderPressed && !trackInfo.captureSwipe
+        value: !progressSlider.pressed && !trackInfo.sliderPressed && !trackInfo.capturingSwipe
         when: root.SwipeView.view !== null
     }
 
@@ -43,6 +51,7 @@ Rectangle {
             playerIndex: MediaService.playerIndex
 
             onPlayerSelected: index => MediaService.selectPlayer(index)
+            pageSettled: root.settled
         }
 
         TrackSlider {
