@@ -238,6 +238,7 @@ Item {
                                 id: hover
 
                                 anchors.fill: parent
+                                anchors.margins: -tile.border.width
 
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
