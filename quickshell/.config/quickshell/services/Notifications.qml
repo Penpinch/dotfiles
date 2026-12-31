@@ -27,7 +27,7 @@ Singleton {
         const t = times[n.id]
         const min = (t) ? Math.floor((now - t) / 60000) : 0
 
-        if(min < 1){ return "ahora" }
+        if(min < 1){ return "now" }
 
         return (min < 60) ? min + " min" : Math.floor(min / 60) + " h"
     }
