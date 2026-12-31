@@ -21,6 +21,7 @@ QtObject {
 
     component ClockTheme: QtObject {
         property color backgroundColor
+        property color borderColor
         property color textColor
     }
 

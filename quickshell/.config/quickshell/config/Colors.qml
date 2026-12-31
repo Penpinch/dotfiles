@@ -26,7 +26,9 @@ Singleton {
 
     readonly property var palettes: ({
         mainPalette: mainPalette,
-        nordPalette: nordPalette
+        nordPalette: nordPalette,
+        tokyoNightPalette: tokyoNightPalette,
+        crimsonPalette: crimsonPalette
     })
 
     readonly property PaletteBase current: palettes[name] ?? mainPalette
@@ -47,4 +49,6 @@ Singleton {
 
     MainPalette { id: mainPalette }
     NordPalette { id: nordPalette }
+    TokyoNight { id: tokyoNightPalette }
+    CrimsonPalette { id: crimsonPalette }
 }

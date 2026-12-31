@@ -18,6 +18,7 @@ PaletteBase {
 
     clockTheme {
         backgroundColor: "#3E0178"
+        borderColor: "#50027A"
         textColor: "#B464F5"
     }
 
@@ -53,7 +54,7 @@ PaletteBase {
 
     sliderTheme {
         backgroundColor: Qt.alpha("#000000", 0.9)
-        borderColor: "#303030"
+        borderColor: "#B464F5"
         indicatorsColor: "#B464F5"
     }
 
